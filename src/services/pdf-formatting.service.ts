@@ -48,16 +48,46 @@ export class PdfFormattingService {
     return settings;
   }
 
-  static resolve(
-    detected: Partial<PdfFormatting>,
-    overrides: Partial<PdfFormatting> = {}
-  ): PdfFormatting {
-    return {
-      ...this.load(),
-      ...detected,
-      ...overrides,
-    };
-  }
+/**
+ * Resolves the effective formatting for a selected
+ * PDF text element.
+ *
+ * @remarks
+ * Formatting is applied in the following order:
+ *
+ * 1. Application defaults and saved preferences
+ * 2. Formatting detected from the original PDF
+ * 3. Explicit user overrides
+ *
+ * Later values take precedence over earlier values.
+ *
+ * @param detected - Formatting extracted from the PDF.
+ * @param overrides - Formatting explicitly selected
+ * by the user.
+ *
+ * @returns A complete typography configuration.
+ *
+ * @see {@link PdfFormatting}
+ * @see {@link https://www.typescriptlang.org/docs/handbook/utility-types.html#partialtype | Partial utility type}
+ *
+ * @example
+ * ```typescript
+ * const formatting = PdfFormattingService.resolve(
+ *   { fontSizePt: 10 },
+ *   { fontWeight: 700 }
+ * );
+ * ```
+ */
+static resolve(
+  detected: Partial<PdfFormatting>,
+  overrides: Partial<PdfFormatting> = {}
+): PdfFormatting {
+  return {
+    ...this.load(),
+    ...detected,
+    ...overrides,
+  };
+}
 
   static export(formatting: PdfFormatting): void {
     const payload = {
