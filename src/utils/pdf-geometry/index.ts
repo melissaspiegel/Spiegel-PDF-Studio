@@ -1,3 +1,9 @@
+/**
+ * Public API for PDF geometry calculations.
+ *
+ * @packageDocumentation
+ */
+
 export type {
   PdfPoint,
   PdfRect,

@@ -111,6 +111,8 @@ pnpm exec tsc --noEmit
 
 ```bash
 pnpm build
+
+pnpm validate
 ```
 
 ### Preview Production Build
