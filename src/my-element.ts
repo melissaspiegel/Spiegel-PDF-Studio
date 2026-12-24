@@ -2,7 +2,8 @@ import { LitElement, css, html } from 'lit';
 import { customElement, state } from 'lit/decorators.js';
 
 import './components/pdf-viewer';
-
+import './components/pdf-text-editor';
+import { keyed } from 'lit/directives/keyed.js';
 import 'mdui/components/button.js';
 import 'mdui/components/card.js';
 import 'mdui/components/divider.js';
@@ -104,15 +105,38 @@ export class MyElement extends LitElement {
     `;
   }
 
-  private _renderWorkspace() {
-    return html`
-      <main class="workspace">
-        <spiegel-pdf-viewer
-          .file=${this._file}
-        ></spiegel-pdf-viewer>
-      </main>
-    `;
+private _renderWorkspace() {
+  return html`
+    <spiegel-pdf-text-editor
+      .file=${this._file}
+      @pdf-updated=${this._handlePdfUpdated}
+    ></spiegel-pdf-text-editor>
+
+    <main class="workspace">
+      ${keyed(
+        this._file,
+        html`
+          <spiegel-pdf-viewer
+            .file=${this._file}
+          ></spiegel-pdf-viewer>
+        `
+      )}
+    </main>
+  `;
+}
+
+private _handlePdfUpdated(
+  event: CustomEvent<{
+    file: File;
+    originalFile: File;
+  }>
+) {
+  if (this._file !== event.detail.originalFile) {
+    return;
   }
+
+  this._file = event.detail.file;
+}
 
   private _openFilePicker() {
     this.renderRoot
@@ -143,6 +167,7 @@ export class MyElement extends LitElement {
 
   static styles = css`
     :host {
+    height: 100dvh;
       --text: #6b6375;
       --text-h: #08060d;
       --bg: #ffffff;
@@ -246,9 +271,12 @@ export class MyElement extends LitElement {
     }
 
     .workspace {
-      height: calc(100dvh - 80px);
-      min-height: 0;
-      overflow: hidden;
+     display: flex;
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+  min-width: 0;
+  overflow: hidden;
     }
 
     @media (prefers-color-scheme: dark) {

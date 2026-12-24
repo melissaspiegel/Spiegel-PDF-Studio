@@ -8,6 +8,9 @@ importers:
 
   .:
     dependencies:
+      '@embedpdf/engine':
+        specifier: ^3.9.0
+        version: 3.9.0
       '@embedpdf/viewer':
         specifier: ^3.9.0
         version: 3.9.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
