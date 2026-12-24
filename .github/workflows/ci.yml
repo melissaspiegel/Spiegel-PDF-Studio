@@ -1,0 +1,65 @@
+name: Continuous Integration
+
+# Run validation when a pull request targets main
+# or when changes are merged into main.
+on:
+  pull_request:
+    branches:
+      - main
+
+  push:
+    branches:
+      - main
+
+  workflow_dispatch:
+
+# Grant only the permissions required to read the repository.
+permissions:
+  contents: read
+
+# Cancel outdated runs when a newer commit is pushed.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    name: Validate Application
+
+    runs-on: ubuntu-latest
+
+    # Prevent jobs from consuming unnecessary runner minutes.
+    timeout-minutes: 10
+
+    steps:
+      # Retrieve the repository source code.
+      - name: Checkout Repository
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      # Install the pnpm version defined in package.json.
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v6
+
+      # Match the local development environment.
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: '26.15.1'
+
+      # Ensure the installed dependencies match the lockfile.
+      - name: Install Dependencies
+        run: pnpm install --frozen-lockfile
+
+      # Validate TypeScript without generating output.
+      - name: TypeScript Validation
+        run: pnpm exec tsc --noEmit
+
+      # Execute all Vitest unit tests.
+      - name: Run Unit Tests
+        run: pnpm exec vitest run
+
+      # Ensure the application builds successfully.
+      - name: Production Build
+        run: pnpm build
