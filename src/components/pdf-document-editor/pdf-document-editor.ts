@@ -3,7 +3,7 @@ import { customElement, property, state } from 'lit/decorators.js';
 import { repeat } from 'lit/directives/repeat.js';
 import type { PropertyValues } from 'lit';
 import 'mdui/components/button.js';
-import '../pdf-document-editor'; 
+import '../pdf-editable-block/pdf-editable-block';
 import type {
   PdfEditableBlock, PdfEditableDocument,
 } from '../../types/pdf-document.types';
