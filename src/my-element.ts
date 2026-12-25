@@ -1,6 +1,6 @@
 import { LitElement, css, html } from 'lit';
 import { customElement, state } from 'lit/decorators.js';
-
+import './components/pdf-document-editor';
 import './components/pdf-viewer';
 import './components/pdf-text-editor';
 import { keyed } from 'lit/directives/keyed.js';
@@ -116,9 +116,9 @@ private _renderWorkspace() {
       ${keyed(
         this._file,
         html`
-          <spiegel-pdf-viewer
-            .file=${this._file}
-          ></spiegel-pdf-viewer>
+          <spiegel-pdf-document-editor
+  .file=${this._file}
+></spiegel-pdf-document-editor>
         `
       )}
     </main>
@@ -270,14 +270,14 @@ private _handlePdfUpdated(
       border-right: 1px solid var(--border);
     }
 
-    .workspace {
-     display: flex;
-  flex: 1;
-  width: 100%;
-  min-height: 0;
-  min-width: 0;
-  overflow: hidden;
-    }
+  .workspace {
+      display: flex;
+      flex: 1;
+      width: 100%;
+      min-height: 750px;
+      min-width: 0;
+      overflow: scroll;
+}
 
     @media (prefers-color-scheme: dark) {
       :host {
